@@ -1,4 +1,10 @@
 import { useState } from 'react'
+import { Loader2 } from 'lucide-react'
+import { Alert, AlertDescription } from '@chirag127/oriz-shell/ui/alert'
+import { Badge } from '@chirag127/oriz-shell/ui/badge'
+import { Button } from '@chirag127/oriz-shell/ui/button'
+import { Card, CardContent } from '@chirag127/oriz-shell/ui/card'
+import { Textarea } from '@chirag127/oriz-shell/ui/textarea'
 
 interface Props {
   /** short context: what the invoice is for */
@@ -42,44 +48,50 @@ export default function AiDraft({ context, onAccept }: Props) {
   }
 
   return (
-    <div className="ai-box no-print">
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-        <strong style={{ fontSize: '0.78rem', letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--lg-green)' }}>
-          AI draft
-        </strong>
-        <button type="button" className="btn btn--ghost" onClick={() => run('terms')} disabled={busy}>
-          Draft terms / scope
-        </button>
-        <button type="button" className="btn btn--ghost" onClick={() => run('item')} disabled={busy}>
-          Suggest line wording
-        </button>
-        {busy && (
-          <span className="ai-status">
-            <span className="ai-dot" /> thinking…
-          </span>
-        )}
-      </div>
-      {err && <p className="ai-err">{err}</p>}
-      {draft && (
-        <div style={{ marginTop: '0.6rem' }}>
-          <textarea value={draft} onChange={(e) => setDraft(e.target.value)} rows={3} />
-          <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.4rem' }}>
-            <button
-              type="button"
-              className="btn btn--primary"
-              onClick={() => {
-                onAccept(draft)
-                setDraft('')
-              }}
-            >
-              Use this
-            </button>
-            <button type="button" className="btn btn--ghost" onClick={() => setDraft('')}>
-              Discard
-            </button>
-          </div>
+    <Card size="sm" className="no-print mt-4">
+      <CardContent>
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge variant="outline" className="tracking-wider uppercase">
+            AI draft
+          </Badge>
+          <Button type="button" variant="outline" size="sm" onClick={() => run('terms')} disabled={busy}>
+            Draft terms / scope
+          </Button>
+          <Button type="button" variant="outline" size="sm" onClick={() => run('item')} disabled={busy}>
+            Suggest line wording
+          </Button>
+          {busy && (
+            <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground" role="status">
+              <Loader2 className="size-3.5 animate-spin" aria-hidden="true" /> thinking…
+            </span>
+          )}
         </div>
-      )}
-    </div>
+        {err && (
+          <Alert variant="destructive">
+            <AlertDescription>{err}</AlertDescription>
+          </Alert>
+        )}
+        {draft && (
+          <div className="grid gap-2">
+            <Textarea aria-label="AI draft text" value={draft} onChange={(e) => setDraft(e.target.value)} rows={3} />
+            <div className="flex gap-2">
+              <Button
+                type="button"
+                size="sm"
+                onClick={() => {
+                  onAccept(draft)
+                  setDraft('')
+                }}
+              >
+                Use this
+              </Button>
+              <Button type="button" variant="ghost" size="sm" onClick={() => setDraft('')}>
+                Discard
+              </Button>
+            </div>
+          </div>
+        )}
+      </CardContent>
+    </Card>
   )
 }

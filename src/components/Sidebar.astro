@@ -1,13 +1,21 @@
 ---
+import { cn } from '@chirag127/oriz-shell'
+import { buttonVariants } from '@chirag127/oriz-shell/ui/button'
+import { Card } from '@chirag127/oriz-shell/ui/card'
+
 const toc = [
   { id: 'editor', label: 'Editor' },
   { id: 'preview', label: 'Preview and export' },
   { id: 'about', label: 'About this tool' },
 ]
 ---
-<aside aria-label="On this page" class="mb-4 lg:sticky lg:top-4 lg:mb-0 lg:w-64 lg:shrink-0 lg:self-start rounded-xl border bg-card p-4 no-print">
-  <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground">On this page</p>
-  <ul class="grid gap-1">
-    {toc.map((t) => <li><a href={`#${t.id}`} class="block rounded-md px-2 py-1.5 text-sm hover:bg-muted">{t.label}</a></li>)}
+<Card size="sm" className="no-print mb-4 lg:sticky lg:top-4 lg:mb-0 lg:w-64 lg:shrink-0 lg:self-start" role="navigation" aria-label="On this page">
+  <p class="px-4 text-sm font-semibold text-muted-foreground">On this page</p>
+  <ul class="grid gap-1 px-2">
+    {toc.map((t) => (
+      <li>
+        <a href={`#${t.id}`} class={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'w-full justify-start')}>{t.label}</a>
+      </li>
+    ))}
   </ul>
-</aside>
+</Card>

@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro'
 import Sidebar from '../components/Sidebar.astro'
 import Studio from '../components/Studio.tsx'
+import { Badge } from '@chirag127/oriz-shell/ui/badge'
 ---
 
 <Layout>
@@ -15,11 +16,10 @@ import Studio from '../components/Studio.tsx'
           any currency, your logo, and clean print to PDF, with the grand total spelled out in words.
           Everything stays in your browser: nothing is uploaded, no signup.
         </p>
-        <ul class="flex flex-wrap gap-2 pt-1 text-sm text-muted-foreground">
-          <li class="rounded-full border px-3 py-0.5">auto totals + tax</li>
-          <li class="rounded-full border px-3 py-0.5">INR / GST + 8 currencies</li>
-          <li class="rounded-full border px-3 py-0.5">print to PDF</li>
-          <li class="rounded-full border px-3 py-0.5">autosaves locally</li>
+        <ul class="flex flex-wrap gap-2 pt-1">
+          {['auto totals + tax', 'INR / GST + 8 currencies', 'print to PDF', 'autosaves locally'].map((t) => (
+            <li><Badge variant="outline">{t}</Badge></li>
+          ))}
         </ul>
       </div>
       <Studio client:load />
