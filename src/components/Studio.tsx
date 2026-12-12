@@ -124,7 +124,7 @@ export default function Studio() {
   return (
     <div className="studio">
       {/* ---------------- EDITOR ---------------- */}
-      <section className="panel panel--editor no-print" aria-label="Invoice editor">
+      <section id="editor" className="panel panel--editor no-print scroll-mt-4" aria-label="Invoice editor">
         <div className="panel__head">
           <h2>Editor</h2>
           <span className="saved-flag">{saved ? '● saved' : loaded ? 'autosaved' : ''}</span>
@@ -329,7 +329,7 @@ export default function Studio() {
       </section>
 
       {/* ---------------- PREVIEW ---------------- */}
-      <section className="preview-wrap" aria-label="Preview and export">
+      <section id="preview" className="preview-wrap scroll-mt-4" aria-label="Preview and export">
         <div className="preview-actions btn-row no-print" style={{ marginTop: 0, marginBottom: '0.9rem' }}>
           <button type="button" className="btn btn--primary" onClick={() => printToPdf(receiptRef.current ?? undefined)}>
             Print / Save PDF

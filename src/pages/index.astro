@@ -1,68 +1,32 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import Sidebar from '../components/Sidebar.astro'
 import Studio from '../components/Studio.tsx'
 ---
 
 <Layout>
-  <section class="hero">
-    <p class="eyebrow">invoice.oriz.in · the ledger</p>
-    <h1 class="hero__title">Free GST invoice generator</h1>
-    <p class="hero__lede">
-      Bill a client in seconds. Line items with live totals, GST-aware tax
-      (CGST/SGST or IGST), any currency, your logo, and clean print-to-PDF —
-      with the grand total spelled out in words. Everything stays in your
-      browser: nothing is uploaded, no signup.
-    </p>
-    <ul class="hero__spec">
-      <li>auto totals + tax</li>
-      <li>INR / GST + 8 currencies</li>
-      <li>print → PDF</li>
-      <li>autosaves locally</li>
-    </ul>
-  </section>
-
-  <Studio client:load />
+  <div class="flex w-full flex-col lg:flex-row lg:gap-8">
+    <Sidebar />
+    <article class="min-w-0 flex-1">
+      <div class="no-print space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Free GST invoice generator</h1>
+        <p class="text-lg text-muted-foreground max-w-[70ch]">
+          Bill a client in seconds. Line items with live totals, GST-aware tax (CGST/SGST or IGST),
+          any currency, your logo, and clean print to PDF, with the grand total spelled out in words.
+          Everything stays in your browser: nothing is uploaded, no signup.
+        </p>
+        <ul class="flex flex-wrap gap-2 pt-1 text-sm text-muted-foreground">
+          <li class="rounded-full border px-3 py-0.5">auto totals + tax</li>
+          <li class="rounded-full border px-3 py-0.5">INR / GST + 8 currencies</li>
+          <li class="rounded-full border px-3 py-0.5">print to PDF</li>
+          <li class="rounded-full border px-3 py-0.5">autosaves locally</li>
+        </ul>
+      </div>
+      <Studio client:load />
+      <section id="about" class="no-print mt-10 scroll-mt-4 space-y-3 oriz-reading">
+        <h2 class="text-2xl font-semibold">About this tool</h2>
+        <p class="max-w-[70ch]">Fill in your business, your client and the line items. Totals, CGST/SGST or IGST and the amount in words update as you type. Use Print / Save PDF for a clean copy, or export the invoice as JSON to reopen it later. Data never leaves this browser.</p>
+      </section>
+    </article>
+  </div>
 </Layout>
-
-<style>
-  .hero {
-    padding: 1rem 0 0.5rem;
-    max-width: 48rem;
-  }
-  .hero__title {
-    font-size: clamp(2.6rem, 7vw, 4.6rem);
-    margin: 0.5rem 0 0.9rem;
-  }
-  .hero__lede {
-    font-size: 1.08rem;
-    color: var(--oz-fg);
-    margin: 0 0 1.1rem;
-    max-width: 42rem;
-  }
-  .hero__spec {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
-    padding: 0;
-    margin: 0;
-    font-family: var(--oz-font-mono);
-    font-size: 0.76rem;
-    letter-spacing: 0.05em;
-    color: var(--lg-label);
-  }
-  .hero__spec li {
-    position: relative;
-    padding-left: 1rem;
-  }
-  .hero__spec li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.5em;
-    width: 7px;
-    height: 7px;
-    background: var(--lg-gold);
-    transform: rotate(45deg);
-  }
-</style>

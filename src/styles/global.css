@@ -1,0 +1,32 @@
+@import '@chirag127/oriz-design/globals.css';
+@source '../../node_modules/@chirag127/oriz-shell/src';
+
+/* Studio tokens map onto the shared kit tokens. */
+:root {
+  --lg-green: var(--primary);
+  --lg-green-deep: var(--primary);
+  --lg-green-soft: var(--muted);
+  --lg-gold: var(--border);
+  --lg-gold-soft: var(--muted);
+  --lg-paper: var(--card);
+  --lg-well: var(--muted);
+  --lg-ink: var(--foreground);
+  --lg-label: var(--muted-foreground);
+  --lg-rule: var(--border);
+  --lg-rule-strong: var(--ring);
+  --lg-danger: var(--destructive);
+  --lg-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  --lg-shadow-lift: 0 2px 10px rgb(0 0 0 / 0.08);
+  --oz-surface: var(--card);
+  --oz-font-mono: var(--font-mono);
+  --oz-font-display: var(--font-sans);
+  --oz-radius-s: var(--radius-sm);
+  --oz-radius-m: var(--radius-md);
+  --oz-radius-l: var(--radius-xl);
+  --oz-dur-fast: 0.15s;
+  --oz-ease-out: ease-out;
+}
+
+html { font-size: 18px; }
+body { font-family: var(--font-sans); line-height: 1.6; font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }

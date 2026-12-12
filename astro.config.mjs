@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
-import AstroPwa from '@vite-pwa/astro'
+import { AstroPWAIntegration as AstroPwa } from '@vite-pwa/astro'
 
 export default defineConfig({
   site: 'https://invoice.oriz.in',
@@ -26,8 +26,8 @@ export default defineConfig({
         categories: ['business'],
         lang: 'en',
         dir: 'ltr',
-        background_color: '#f6f7f4',
-        theme_color: '#0f5132',
+        background_color: '#ffffff',
+        theme_color: '#ffffff',
         icons: [
           { src: '/icons/icon-192.png', type: 'image/png', sizes: '192x192', purpose: 'any' },
           { src: '/icons/icon-256.png', type: 'image/png', sizes: '256x256', purpose: 'any' },
@@ -59,8 +59,7 @@ export default defineConfig({
           {
             // AI generation (g4f / pollinations) — always try network first,
             // fall back to cache so the app shell stays usable offline.
-            urlPattern: ({ url }) =>
-              /(?:pollinations\.ai|g4f|gpt4free|text\.pollinations)/.test(url.host + url.pathname),
+            urlPattern: /^https:\/\/[^/]*(?:pollinations\.ai|g4f|gpt4free)/,
             handler: 'NetworkFirst',
             options: {
               cacheName: 'invoice-ai',

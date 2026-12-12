@@ -62,7 +62,7 @@
 }
 .grid3 {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
   gap: 0 0.85rem;
 }
 @media (max-width: 560px) {
@@ -116,7 +116,7 @@ textarea { resize: vertical; min-height: 3.2rem; }
 }
 .items__head {
   background: var(--lg-green);
-  color: #fff;
+  color: var(--primary-foreground);
   font-size: 0.66rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -177,7 +177,7 @@ textarea { resize: vertical; min-height: 3.2rem; }
 .btn--primary {
   background: var(--lg-green);
   border-color: var(--lg-green-deep);
-  color: #fff;
+  color: var(--primary-foreground);
 }
 .btn--gold {
   background: var(--lg-gold);
@@ -204,7 +204,7 @@ textarea { resize: vertical; min-height: 3.2rem; }
 }
 .mode-toggle button[aria-pressed='true'] {
   background: var(--lg-green);
-  color: #fff;
+  color: var(--primary-foreground);
 }
 
 /* ---- logo dropzone ---- */
@@ -225,9 +225,7 @@ textarea { resize: vertical; min-height: 3.2rem; }
 .preview-wrap { position: sticky; top: 1rem; }
 
 .receipt {
-  background:
-    repeating-linear-gradient(0deg, transparent 0 27px, color-mix(in srgb, var(--lg-green) 5%, transparent) 27px 28px),
-    var(--lg-paper);
+  background: var(--lg-paper);
   color: var(--lg-ink);
   border: 1px solid var(--lg-rule);
   border-top: 4px solid var(--lg-green);
@@ -268,7 +266,7 @@ textarea { resize: vertical; min-height: 3.2rem; }
 .rc-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
 .rc-table th {
   background: var(--lg-green);
-  color: #fff;
+  color: var(--primary-foreground);
   text-align: right;
   font-size: 0.66rem;
   letter-spacing: 0.07em;
@@ -331,7 +329,7 @@ textarea { resize: vertical; min-height: 3.2rem; }
 @media print {
   @page { margin: 14mm; }
   body { background: #fff; }
-  .no-print, .oz-header, .oz-footer, .oz-skip-link, .hero, .panel--editor, .preview-actions { display: none !important; }
+  .no-print, header, footer, aside, .hero, .panel--editor, .preview-actions { display: none !important; }
   .studio { display: block; }
   .preview-wrap { position: static; }
   .receipt {
@@ -341,5 +339,5 @@ textarea { resize: vertical; min-height: 3.2rem; }
     border-radius: 0;
     padding: 0;
   }
-  .rc-grand .g-amt, .rc-from-name { color: #0f5132; }
+  .rc-grand .g-amt, .rc-from-name { color: #000; }
 }
