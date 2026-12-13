@@ -73,5 +73,7 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    // Inline PostCSS config stops Vite from loading a parent repo's postcss.config.
+    css: { postcss: { plugins: [] } },
   },
 })
